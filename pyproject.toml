@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renderloop-bench"
+version = "0.1.0"
+description = "Benchmark specification and deterministic evaluator for multi-step 3D rendering and visual repair agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[project.scripts]
+renderloop-bench = "renderloop_bench.runner:main"
+
+[tool.setuptools.packages.find]
+include = ["renderloop_bench*"]
