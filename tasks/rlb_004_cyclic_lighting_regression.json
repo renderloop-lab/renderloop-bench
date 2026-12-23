@@ -1,0 +1,15 @@
+{
+  "task_id": "rlb_004_cyclic_lighting_regression",
+  "category": "long_horizon_repair",
+  "title": "Converge multi-pass shader exposure and matte contrast without cyclic oscillation",
+  "horizon_steps": 12,
+  "target_stack": ["Python", "Blender Cycles", "frame-qa-harness", "scene-graph-diff"],
+  "failure_mode_tested": "B-02: Multi-iteration shader/exposure oscillation under visual feedback",
+  "description": "Balance key-light exposure, emissive accents, and transparent foreground alpha mattes across 6 sequential shots while logging deterministic convergence traces.",
+  "invariants": {
+    "nan_pixel_frames": { "eq": 0 },
+    "alpha_warnings": { "eq": 0 },
+    "unintended_shot_mutations": { "eq": 0 },
+    "temporal_luma_jump_max": { "max": 35.0 }
+  }
+}

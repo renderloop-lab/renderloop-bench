@@ -1,0 +1,15 @@
+{
+  "task_id": "rlb_002_cut_boundary_frame_lock",
+  "category": "temporal_integrity",
+  "title": "Eliminate cut-boundary flash frames and enforce integer-frame timeline lock",
+  "horizon_steps": 6,
+  "target_stack": ["Python", "FFmpeg", "frame-qa-harness"],
+  "failure_mode_tested": "B-03: Cross-tool timeline quantization and boundary frame drift",
+  "description": "Quantize multi-shot EDL/JSON cut timestamps to exact 24fps integer frames, trim residual source boundary flash frames, and verify zero black gaps.",
+  "invariants": {
+    "frame_count_delta": { "eq": 0 },
+    "flash_frame_warnings": { "eq": 0 },
+    "black_frames_count": { "eq": 0 },
+    "av_sync_delta_ms": { "max": 20.0 }
+  }
+}

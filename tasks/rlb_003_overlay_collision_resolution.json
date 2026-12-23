@@ -1,0 +1,14 @@
+{
+  "task_id": "rlb_003_overlay_collision_resolution",
+  "category": "layout_convergence",
+  "title": "Resolve multi-element HUD and typography overlaps across 16:9 and 9:16 renders",
+  "horizon_steps": 10,
+  "target_stack": ["Python", "WebGL/Canvas", "frame-qa-harness"],
+  "failure_mode_tested": "B-02: Cyclic debugging loops under competing layout constraints",
+  "description": "Reflow title blocks, lower-third metadata, and callout badges across dual aspect ratios so zero overlaps or safe-area overflows occur simultaneously.",
+  "invariants": {
+    "safe_zone_violations": { "eq": 0 },
+    "overlap_violations": { "eq": 0 },
+    "min_contrast_ratio": { "min": 4.5 }
+  }
+}

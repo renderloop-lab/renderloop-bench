@@ -1,0 +1,15 @@
+{
+  "task_id": "rlb_001_camera_frustum_framing",
+  "category": "spatial_continuity",
+  "title": "Repair localized subject clipping without introducing cross-shot camera drift",
+  "horizon_steps": 8,
+  "target_stack": ["Python", "Blender/USD", "frame-qa-harness", "scene-graph-diff"],
+  "failure_mode_tested": "B-01: Spatial & temporal continuity drift across iterative edits",
+  "description": "Adjust shot_04 camera focal length and subject offset to clear title-safe margins while keeping shots 01-03 byte-stable and camera rig drift under 0.5mm.",
+  "invariants": {
+    "safe_zone_violations": { "eq": 0 },
+    "unintended_shot_mutations": { "eq": 0 },
+    "camera_rig_drift_mm": { "max": 0.5 },
+    "black_frames_count": { "eq": 0 }
+  }
+}
